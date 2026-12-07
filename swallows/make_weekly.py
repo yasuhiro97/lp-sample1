@@ -82,6 +82,7 @@ def drawtext(textfile, size, x, y, color, box=None, alpha=None):
         f"textfile='{ff_escape(textfile)}'",
         f"fontsize={size}",
         f"fontcolor={color}",
+        "expansion=none",
         f"x='{x}'",
         f"y='{y}'",
     ]
@@ -202,7 +203,10 @@ def main(argv=None):
     for vid, scenes in videos.items():
         total = sum(s.duration for s in scenes)
         print(f"作成中: {vid}（{len(scenes)}場面・{total:g}秒）")
-        print(f"  → {build_video(vid, scenes, outdir, a.bgm)}")
+        try:
+            print(f"  → {build_video(vid, scenes, outdir, a.bgm)}")
+        except ValueError as e:
+            sys.exit(f"{vid}: {e}")
 
 
 if __name__ == "__main__":

@@ -69,6 +69,21 @@ class SceneFiltersTest(unittest.TestCase):
         self.assertFalse(any("出典" in t for t in self.filters(scene(1, kind="opinion"))))
 
 
+class CliAndEscapeTest(unittest.TestCase):
+    def test_too_long_text_exits_with_message_not_traceback(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "long.csv")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("video_id,scene,duration,kind,headline,body,status,source_name,source_url\n")
+                f.write("x01,1,2,title," + "あ" * 2000 + ",,,,\n")
+            with self.assertRaises(SystemExit) as cm:
+                mw.main([path, "x01"])
+        self.assertIn("収まりません", str(cm.exception))
+
+    def test_drawtext_does_not_expand_percent_sequences(self):
+        self.assertIn("expansion=none", mw.drawtext("/tmp/a.txt", 40, 0, 0, "white"))
+
+
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg がありません")
 class BuildVideoSmokeTest(unittest.TestCase):
     def test_build_video_is_1920x1080_and_right_length(self):
