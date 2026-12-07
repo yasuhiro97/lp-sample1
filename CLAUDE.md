@@ -7,6 +7,7 @@ Instagram／X のアフィリエイト（配信アプリの視聴者登録）を
 - 動画の作り方：`sns-video/README.md`
 - 毎週の調査と台本作りの手順：`sns-video/TREND_RESEARCH.md`
 - 紹介ページとプロフィール文：`landing/PROFILE.md`
+- スワローズ非公式ファンチャンネル（X＋YouTube）：`swallows/README.md`（別プロジェクト）
 - `index.html` は、もともとあったLP見本で、このプロジェクトとは別です
 
 方針（広告表示の徹底、実在しない人物を装わない、誇大表現をしない、ログイン・スクレイピングをしない）は `HANDOFF.md` の「3. 守ること」に従ってください。APIキーなどの秘密情報は、ファイルやチャットに書かないでください。
