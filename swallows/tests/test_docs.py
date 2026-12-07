@@ -31,6 +31,13 @@ class DocsTest(unittest.TestCase):
     def test_claude_md_points_to_swallows(self):
         self.assertIn("swallows/README.md", read(ROOT, "CLAUDE.md"))
 
+    def test_readme_has_thumbnail_section_with_rules(self):
+        text = read(BASE, "README.md")
+        section = text.split("## サムネイル", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("canva.link/ok1ns2erh42x7v3", section)
+        for word in ("非公式ファン", "ロゴ", "マスコット", "右下", "内容と合って"):
+            self.assertIn(word, section)
+
     def test_insights_template_header(self):
         header = read(BASE, "insights", "weekly_template.csv").splitlines()[0]
         self.assertEqual(header, "week_start,x_posts,x_impressions,x_top_post_url,"
