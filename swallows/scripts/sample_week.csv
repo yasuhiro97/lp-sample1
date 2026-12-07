@@ -1,0 +1,6 @@
+video_id,scene,duration,kind,headline,body,status,source_name,source_url
+w01,1,4,title,（サンプル）今週のスワローズまとめ,※ダミーの台本です。実在のニュースではありません,,,
+w01,2,6,news,（サンプル）ニュース見出しA,要点を自分の言葉で2行ほどにまとめる,confirmed,サンプル新聞,https://example.com/news-a
+w01,3,6,news,（サンプル）ニュース見出しB,複数の媒体で確認できていない話題,unconfirmed,サンプルスポーツ,https://example.com/news-b
+w01,4,6,opinion,（サンプル）今週の感想,ここに自分の意見を書く。意見だと分かる書き方にする,,,
+w01,5,4,outro,ご覧いただきありがとうございました,※非公式ファンチャンネルです,,,
